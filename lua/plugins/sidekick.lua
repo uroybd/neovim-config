@@ -4,13 +4,25 @@ local M = {
 }
 
 function M.config(_, _)
+	-- zellij 0.46 `--layout` adds tabs to the current session instead of
+	-- starting a new one; force a separate session for sidekick's nested zellij.
+	local Z = require("sidekick.cli.session.zellij")
+	local terminal = Z.terminal
+	Z.terminal = function(self)
+		local ret = terminal(self)
+		if ret and ret.cmd[2] == "--layout" then
+			ret.cmd[2] = "--new-session-with-layout"
+		end
+		return ret
+	end
+
 	require("sidekick").setup({
 		nes = {
 			enabled = true,
 		},
 		cli = {
 			tools = {
-				claude_fulflld = {
+				claude_f = {
 					cmd = { "claude" }, -- Invokes the same underlying binary
 					is_proc = "\\<claude\\>", -- Process matching rules for sidekick's tracker
 					env = {
@@ -44,7 +56,7 @@ function M.config(_, _)
 		{
 			"<leader>aa",
 			function()
-				require("sidekick.cli").toggle({ name = "claude_fulflld", focus = true })
+				require("sidekick.cli").toggle({ name = "claude_f", focus = true })
 			end,
 			desc = "Sidekick Toggle Claude [FULFLLD]",
 		},
