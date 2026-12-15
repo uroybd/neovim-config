@@ -34,36 +34,6 @@ function M.config()
       pcall(vim.treesitter.start)
     end,
   })
-
-  -- Enable treesitter-based folding
-  vim.api.nvim_create_autocmd("FileType", {
-    callback = function()
-      local buf = vim.api.nvim_get_current_buf()
-      local ft = vim.bo[buf].filetype
-
-      if ft == "oil" then
-        return
-      end
-
-      vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
-      vim.wo[0][0].foldmethod = "expr"
-    end,
-  })
-
-  -- Enable treesitter-based indentation (experimental)
-  vim.api.nvim_create_autocmd("FileType", {
-    pattern = { "*" },
-    callback = function()
-      local buf = vim.api.nvim_get_current_buf()
-      local ft = vim.bo[buf].filetype
-
-      if ft == "oil" then
-        return
-      end
-
-      vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-    end,
-  })
 end
 
 return M

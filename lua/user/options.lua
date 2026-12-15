@@ -40,6 +40,7 @@ vim.opt.fillchars:append({
 })
 vim.opt.diffopt:append("inline:char")
 vim.opt.shortmess:append("c")
+vim.opt.shortmess:append("u") -- no undo/redo messages
 
 vim.cmd("set whichwrap+=<,>,[,],h,l")
 vim.cmd([[set iskeyword+=-]])
@@ -49,6 +50,7 @@ vim.g.netrw_mouse = 2
 vim.opt.spelllang = { "en_us" }
 vim.opt.spell = true
 vim.opt.scrolloff = 10
+vim.opt.scrolloffpad = 1 -- keep scrolloff at the end of the file too
 vim.opt.termguicolors = true
 vim.opt.shell = "/bin/bash"
 vim.opt.confirm = true

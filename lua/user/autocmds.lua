@@ -62,9 +62,12 @@ vim.api.nvim_create_autocmd({ "FileType" }, {
 
 -- Close command-line window immediately
 vim.api.nvim_create_autocmd({ "CmdWinEnter" }, {
-	callback = function()
-		vim.cmd("quit")
-	end,
+	-- Scheduled: quitting inside the event leaves Neovim thinking cmdwin is still open
+	callback = vim.schedule_wrap(function()
+		if vim.fn.getcmdwintype() ~= "" then
+			vim.cmd("quit")
+		end
+	end),
 })
 
 -- Equalize window sizes on resize
@@ -74,18 +77,10 @@ vim.api.nvim_create_autocmd({ "VimResized" }, {
 	end,
 })
 
--- Check for external file changes
-vim.api.nvim_create_autocmd({ "BufWinEnter" }, {
-	pattern = { "*" },
+-- Highlight yanked and pasted text
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
 	callback = function()
-		vim.cmd("checktime")
-	end,
-})
-
--- Highlight yanked text
-vim.api.nvim_create_autocmd({ "TextYankPost" }, {
-	callback = function()
-		vim.highlight.on_yank({ higroup = "Visual", timeout = 40 })
+		vim.hl.hl_op({ higroup = "Visual", timeout = 40 })
 	end,
 })
 
@@ -176,42 +171,31 @@ vim.api.nvim_create_autocmd("FileType", {
 	command = "silent! set filetype=gitcommit",
 })
 
-local project_folders = { "~/.config" }
-local project_root_markers = { ".git", ".jj", "Cargo.toml", "pyproject.toml", "Makefile", "go.mod", "package.json" }
+local config_home = vim.fs.normalize("~/.config")
+local project_root_markers = {
+	-- Each folder directly under ~/.config is its own project
+	function(_, path)
+		return vim.fs.dirname(path) == config_home
+	end,
+	".git",
+	".jj",
+	"Cargo.toml",
+	"pyproject.toml",
+	"Makefile",
+	"go.mod",
+	"package.json",
+}
 vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
 	group = vim.api.nvim_create_augroup("tiny-rooter", { clear = true }),
-	callback = function()
-		local bufpath = vim.fn.expand("%:p:h")
-		local bufname = vim.fn.expand("%:p")
+	callback = function(ev)
 		-- Skip if it's not a real file
-		if bufname == "" or vim.bo.buftype ~= "" then
+		if ev.match == "" or vim.bo[ev.buf].buftype ~= "" then
 			return
 		end
-		-- Check project_folders FIRST before looking for root markers
-		for _, prefix in ipairs(project_folders) do
-			local expanded_prefix = vim.fn.expand(prefix)
-			if vim.startswith(bufpath, expanded_prefix) then
-				local relative_path = bufpath:sub(#expanded_prefix + 1)
-				local first_dir = relative_path:match("^/?([^/]+)")
-				if first_dir then
-					local new_root = expanded_prefix .. "/" .. first_dir
-					if vim.fn.isdirectory(new_root) == 1 then
-						vim.cmd.lcd(new_root)
-						return
-					end
-				else
-					vim.cmd.lcd(expanded_prefix)
-					return
-				end
-			end
-		end
-		-- If not in a project_folder, then look for root markers
-		local root = vim.fs.root(bufpath, project_root_markers)
-		if root then
-			vim.cmd.lcd(root)
-		else
-			-- Fallback to buffer's directory if no match
-			vim.cmd.lcd(bufpath)
+		-- Fall back to the file's own directory, which may not exist yet for a new file
+		local dir = vim.fs.root(ev.buf, project_root_markers) or vim.fs.dirname(ev.match)
+		if vim.fn.isdirectory(dir) == 1 then
+			vim.cmd.bcd(vim.fn.fnameescape(dir))
 		end
 	end,
 })

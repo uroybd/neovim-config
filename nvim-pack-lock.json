@@ -1,7 +1,7 @@
 {
   "plugins": {
     "arborist.nvim": {
-      "rev": "fdeef56c2840c6772b9f68c5774ed87e9340ec7d",
+      "rev": "6af144eaad0a3ec38e1a7129e161ce0774b13adc",
       "src": "https://github.com/arborist-ts/arborist.nvim"
     },
     "async.nvim": {
@@ -14,20 +14,20 @@
       "version": "'v1'"
     },
     "canola-collection": {
-      "rev": "8566c09080c3084db1ffba21dec53e2b4235daed",
+      "rev": "9f37086cc166432ae7531db88750d1e5be4763d4",
       "src": "https://github.com/barrettruth/canola-collection"
     },
     "canola.nvim": {
-      "rev": "3e034f56dc6ebce05cade9a323013d4804c5a7a7",
+      "rev": "622c5352259b2bb75ec0ef935a777053e70145cd",
       "src": "https://github.com/barrettruth/canola.nvim",
       "version": "'canola'"
     },
     "conform.nvim": {
-      "rev": "016802de402556da54c36bd7359b441266b01cdd",
+      "rev": "d016443b1275c990cb7b278777e1129ee403191f",
       "src": "https://github.com/stevearc/conform.nvim"
     },
     "copilot.lua": {
-      "rev": "ba6c1c7e7b2b6b0a93838097bd09c7c83afa30d3",
+      "rev": "aef4a6a7a97df9bfc66bb3f2593d87aabdb3c79c",
       "src": "https://github.com/zbirenbaum/copilot.lua"
     },
     "diffview.nvim": {
@@ -35,7 +35,7 @@
       "src": "https://github.com/sindrets/diffview.nvim"
     },
     "dropbar.nvim": {
-      "rev": "75df03973f3a06a85300bc8ca1f9f68e935cb78e",
+      "rev": "3b82a6fe9a3b600c7f897df90a562ff44f58f4f5",
       "src": "https://github.com/Bekaboo/dropbar.nvim"
     },
     "flash.nvim": {
@@ -47,11 +47,11 @@
       "src": "https://github.com/rafamadriz/friendly-snippets"
     },
     "ghlite.nvim": {
-      "rev": "5361e58d359c62345ae9550c0bf253626590998e",
+      "rev": "08ec68e8fdb12db9fe7867d7b0332cde8f9c0088",
       "src": "https://github.com/daliusd/ghlite.nvim"
     },
     "gitsigns.nvim": {
-      "rev": "dc7698f932792a764d3db95fedee26c38e728355",
+      "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "grug-far.nvim": {
@@ -63,7 +63,7 @@
       "src": "https://github.com/webhooked/kanso.nvim"
     },
     "kulala.nvim": {
-      "rev": "b2c4fc8bb54c5c57aa18933b4c08f8d040f69e0b",
+      "rev": "fcab11325a95a9a5cb1921454dcb225a6170326e",
       "src": "https://github.com/mistweaverco/kulala.nvim"
     },
     "lazydev.nvim": {
@@ -75,7 +75,7 @@
       "src": "https://github.com/nvim-lualine/lualine.nvim"
     },
     "markview.nvim": {
-      "rev": "a6dbc5a4a4828b474c81fbcec11546cbd9000e3b",
+      "rev": "ea8840695d53e939005e9e8579e63cafd3699b67",
       "src": "https://github.com/OXY2DEV/markview.nvim"
     },
     "mason-lspconfig.nvim": {
@@ -104,7 +104,7 @@
       "src": "https://github.com/mawkler/modicator.nvim"
     },
     "neogit": {
-      "rev": "17929b7b0b9c05fe3dfc788fbba9881eb9c1cbec",
+      "rev": "d2e984a303db33cf8575201b6a96e29bf757bbcf",
       "src": "https://github.com/neogitorg/neogit"
     },
     "numb.nvim": {
@@ -112,27 +112,27 @@
       "src": "https://github.com/nacro90/numb.nvim"
     },
     "nvim-lspconfig": {
-      "rev": "e1c6a5a45d95ad22cf55c874db2ff8ab969556f0",
+      "rev": "e9e80b9682822afeadcc25d4aa44b574bddcf975",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "overseer.nvim": {
-      "rev": "a93d9f6d6defdac4bcd6d2c8ba988650e42e0a0e",
+      "rev": "7ce566643eab52317c8444ccb99e812da0f85b20",
       "src": "https://github.com/stevearc/overseer.nvim"
     },
     "schemastore.nvim": {
-      "rev": "24123ae1335691e120f8bcd921902d5b3a98d06c",
+      "rev": "064cb654c6b7557de0a93f0c9a19a73ec6c0c97d",
       "src": "https://github.com/b0o/schemastore.nvim"
     },
     "sidekick.nvim": {
-      "rev": "3d80a47e6375f6d647c9695d3afea6fa1b3275df",
+      "rev": "e22f2d19e06440123ef03060952eae1b9a3e66d5",
       "src": "https://github.com/folke/sidekick.nvim"
     },
     "snacks.nvim": {
-      "rev": "882c996cf28183f4d63640de0b4c02ec886d01f2",
+      "rev": "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e",
       "src": "https://github.com/folke/snacks.nvim"
     },
     "tiny-cmdline.nvim": {
-      "rev": "d83700b48d8ff5625dbef4029af071db559544e5",
+      "rev": "b6ed33cd5ad1cf862608fce0bba7af7be6430c0c",
       "src": "https://github.com/rachartier/tiny-cmdline.nvim"
     },
     "which-key.nvim": {
@@ -140,7 +140,7 @@
       "src": "https://github.com/folke/which-key.nvim"
     },
     "zpack.nvim": {
-      "rev": "324559ae60852be1d92ee191766958ee3664e830",
+      "rev": "27b93dd6dd1a34d803aae5b3f3313546064e6bb0",
       "src": "https://github.com/zuqini/zpack.nvim"
     }
   }

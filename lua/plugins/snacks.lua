@@ -202,7 +202,7 @@ function M.config(_, opts)
 			local range = location.range or location.targetSelectionRange
 
 			-- Get file path from URI
-			local filepath = vim.uri_to_fname(uri)
+			local filepath = vim.uri.to_fname(uri)
 			local bufnr = vim.fn.bufadd(filepath)
 			vim.fn.bufload(bufnr)
 
