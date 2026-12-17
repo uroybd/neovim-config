@@ -71,6 +71,17 @@ function M.config()
 			}
 		end,
 	})
+	-- Kanso's dark variants give terminal cyan the plain foreground color, so cyan text in :terminal (Claude's status
+	-- line, prompts) comes out white. Use the teal that Ghostty's Kanso Mist has.
+	vim.api.nvim_create_autocmd("ColorScheme", {
+		group = vim.api.nvim_create_augroup("KansoTerminalCyan", { clear = true }),
+		pattern = "kanso*",
+		callback = function()
+			if vim.o.background == "dark" then
+				vim.g.terminal_color_6 = "#8ea4a2"
+			end
+		end,
+	})
 	vim.cmd.colorscheme("kanso")
 	registerTODOCommentPatterns()
 end
